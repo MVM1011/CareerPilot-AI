@@ -1,0 +1,8 @@
+{
+  "name": "CareerPilot AI",
+  "description": "A comprehensive AI-driven career fit analysis platform. It reviews your resume against job descriptions using 6 specialized AI agents running in parallel: Executive Summary, ATS Scoring, Job Match, Learning Roadmap, Mock Interview, and Cover Letter.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
