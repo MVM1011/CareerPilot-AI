@@ -1,205 +1,591 @@
-# CareerPilot AI 🚀
+# 🚀 CareerPilot AI
 ### Multi-Agent Career Fit Analyzer & ATS Optimization Suite
 
-CareerPilot AI is a high-performance, full-stack, intelligent application designed to guide job seekers from resume analysis to interview preparation and offer. Powered by cooperative Gemini multi-agent systems, the app performs a deep 6-dimension evaluation of a candidate's resume against any target job title and description.
+<div align="center">
+
+![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6?style=for-the-badge&logo=typescript)
+![Node.js](https://img.shields.io/badge/Node.js-18+-339933?style=for-the-badge&logo=node.js)
+![Express](https://img.shields.io/badge/Express.js-Backend-000000?style=for-the-badge&logo=express)
+![Vite](https://img.shields.io/badge/Vite-Frontend-646CFF?style=for-the-badge&logo=vite)
+![Gemini AI](https://img.shields.io/badge/Gemini-Multi--Agent-4285F4?style=for-the-badge&logo=google)
+
+### **AI-Powered Resume Analysis • ATS Optimization • Interview Coaching • Learning Roadmaps • Cover Letter Generation**
+
+*A complete AI-powered career assistant built using cooperative Gemini AI agents.*
+
+</div>
 
 ---
 
-## 🗺️ System Architecture & Workflow Diagrams
+# 📖 Table of Contents
 
-To help you understand how CareerPilot AI processes resumes, handles interactive mock interviews, and runs the co-writer refinement, here are the system architecture and process workflows.
+- Introduction
+- Features
+- System Architecture
+- AI Workflow
+- Technology Stack
+- Project Structure
+- Installation
+- Environment Variables
+- Running the Project
+- Production Build
+- AI Modules
+- Export System
+- Screens Overview
+- Future Improvements
+- Contributing
+- License
 
-### 1. Multi-Agent Analysis Pipeline (Core Coreograph)
-When a candidate submits their Resume and Target Job Title/Description, a parallel/sequential multi-agent orchestration is triggered. Here is the process flow:
+---
+
+# 🌟 Introduction
+
+CareerPilot AI is an intelligent full-stack web application that helps job seekers optimize their resumes, prepare for interviews, improve ATS compatibility, identify skill gaps, and generate personalized cover letters.
+
+Instead of relying on a single AI prompt, CareerPilot AI uses **six specialized AI agents** working together to perform a comprehensive career evaluation.
+
+The application analyzes:
+
+- Resume
+- Target Job Title
+- Job Description
+
+and produces an in-depth report that assists candidates throughout their job search journey.
+
+---
+
+# ✨ Features
+
+## 🎯 Executive Resume Analysis
+
+- Overall Career Fit Score
+- Resume Strengths
+- Weaknesses
+- Hiring Probability
+- 3-Month Improvement Strategy
+
+---
+
+## 📄 ATS Compatibility Checker
+
+Detects common ATS issues including:
+
+- Tables
+- Images
+- Incorrect formatting
+- Missing sections
+- Contact issues
+- File structure
+- Parsing problems
+
+Outputs:
+
+- ATS Score
+- ATS Recommendations
+- Formatting Improvements
+
+---
+
+## 🔍 Keyword Matching
+
+Compares resume against Job Description.
+
+Provides:
+
+- Matching Keywords
+- Missing Keywords
+- Skill Gap Analysis
+- Recruiter Discoverability Score
+
+---
+
+## 📚 Personalized Learning Roadmap
+
+Identifies missing skills and recommends:
+
+- Coursera
+- Udemy
+- edX
+- YouTube
+
+Also creates a structured learning timeline.
+
+---
+
+## 🎤 Interactive Mock Interview
+
+Generates contextual interview questions.
+
+Each submitted answer receives:
+
+- Score (1-10)
+- Strength Analysis
+- Weakness Analysis
+- Suggested Professional Vocabulary
+- Improved Answer Tips
+
+---
+
+## ✍️ AI Cover Letter Generator
+
+Creates highly personalized cover letters.
+
+Includes an AI Co-Writer capable of refining the letter using prompts such as:
+
+> Make it more professional
+
+> Emphasize leadership
+
+> Highlight Agile experience
+
+> More concise
+
+---
+
+# 🏗️ System Architecture
 
 ```mermaid
 graph TD
-    A[Candidate Inputs] -->|Resume PDF/Text & Job Desc| B[AI Orchestration Engine]
-    B --> C1[Agent 1: Executive Summary]
-    B --> C2[Agent 2: ATS Score & Audit]
-    B --> C3[Agent 3: Keyword Matcher]
-    B --> C4[Agent 4: Curriculum Designer]
-    B --> C5[Agent 5: Interview Trainer]
-    B --> C6[Agent 6: Letter Co-Writer]
-    
-    C1 -->|Fit Evaluation & Strategy| D[Consolidated Career Report]
-    C2 -->|Formatting & Structural Tips| D
-    C3 -->|Taxonomy & Skill Alignment| D
-    C4 -->|Course Curations & Roadmap| D
-    C5 -->|Custom Question Generators| D
-    C6 -->|Custom Tailwind Cover Letter| D
-    
-    D --> E[Interactive UI Dashboard]
+
+A[Candidate Uploads Resume]
+A --> B[Enter Target Job]
+B --> C[AI Orchestration Engine]
+
+C --> D1[Executive Summary Agent]
+C --> D2[ATS Analyzer Agent]
+C --> D3[Keyword Matching Agent]
+C --> D4[Learning Roadmap Agent]
+C --> D5[Interview Coach Agent]
+C --> D6[Cover Letter Agent]
+
+D1 --> E[Unified Career Report]
+D2 --> E
+D3 --> E
+D4 --> E
+D5 --> E
+D6 --> E
+
+E --> F[Interactive Dashboard]
+F --> G[Export HTML]
+F --> H[Print PDF]
+F --> I[Markdown Export]
 ```
 
-### 2. Interactive Mock Interview Loop
-The Trainer Agent generates highly contextual questions. When a user submits an answer, the evaluation loop scores it:
+---
+
+# 🤖 Multi-Agent Workflow
 
 ```mermaid
-graph LR
-    A[Select Question] --> B[Draft Practice Response]
-    B --> C[Click 'Submit for Scoring']
-    C --> D[AI Coach Evaluates Answer]
-    D -->|Score 1-10 & Feedback| E[Display Strengths & Growth Areas]
-    D -->|Suggested Terminology| F[Display Professional Phrase Suggestions]
-    E --> G[Refine & Retake Interview]
-    F --> G
+flowchart LR
+
+Resume --> AI
+
+JobDescription --> AI
+
+AI --> ExecutiveSummary
+
+AI --> ATS
+
+AI --> Keywords
+
+AI --> Roadmap
+
+AI --> Interview
+
+AI --> CoverLetter
+
+ExecutiveSummary --> FinalReport
+
+ATS --> FinalReport
+
+Keywords --> FinalReport
+
+Roadmap --> FinalReport
+
+Interview --> FinalReport
+
+CoverLetter --> FinalReport
 ```
 
-### 3. Full-Stack Data Flow & Exports
-Here is how the application runs and enables full-integrity exports:
+---
+
+# 🎤 Interactive Interview Workflow
+
+```mermaid
+graph TD
+
+A[Generate Question]
+
+A --> B[Candidate Writes Answer]
+
+B --> C[Submit]
+
+C --> D[Gemini Evaluates]
+
+D --> E[Score /10]
+
+D --> F[Strengths]
+
+D --> G[Weaknesses]
+
+D --> H[Professional Vocabulary]
+
+H --> I[Retry Interview]
+```
+
+---
+
+# 📄 Resume Analysis Workflow
 
 ```mermaid
 sequenceDiagram
-    participant User as Job Seeker (Browser)
-    participant Server as Express Server (Node.js)
-    participant Gemini as Gemini Pro API (Server-Side)
-    
-    User->>Server: Submit Resume + Job Parameters
-    Server->>Gemini: Run 6 cooperative Agent prompts
-    Gemini-->>Server: JSON Structured Payload
-    Server-->>User: Beautiful Dark-themed Report Dashboard
-    
-    Note over User: User explores and interacts
-    User->>User: Launch 'Export Report' Modal
-    alt Open Standalone Tab
-        User->>User: Triggers Browser Native PDF Engine (Ctrl+P)
-    else Download Standalone HTML
-        User->>User: Downloads self-contained styled HTML document
-    else Download Markdown File
-        User->>User: Downloads clean formatted README-style .md archive
-    end
+
+participant User
+
+participant Frontend
+
+participant Backend
+
+participant Gemini
+
+User->>Frontend: Upload Resume
+
+Frontend->>Backend: Resume + Job Description
+
+Backend->>Gemini: Run Multi-Agent Prompts
+
+Gemini-->>Backend: Structured JSON
+
+Backend-->>Frontend: Analysis Report
+
+Frontend-->>User: Interactive Dashboard
 ```
 
 ---
 
-## ✨ Key Features & Capabilities
+# 📤 Export Workflow
 
-CareerPilot AI consists of six advanced interactive modules styled with a gorgeous, premium **Cosmic Dark Slate Theme** and smooth **framer-motion** micro-interactions:
+```mermaid
+graph LR
 
-1. **Executive Summary**: Provides an instant Overall Fit Score (0-100), standout resume strengths, critical growth areas, and an actionable 3-month strategic preparation plan.
-2. **ATS Compatibility Checker**: Audits the physical structure of your resume for common parser issues (e.g., table cells, missing contact headers, invalid dates) and rates overall compatibility.
-3. **Keyword Matching & Taxonomy**: Visualizes matched skills and flags crucial job description keywords missing from your resume to maximize recruiter discoverability.
-4. **Learning Roadmap**: Highlights the precise skill gaps and curates step-by-step online learning resources (from Coursera, Udemy, edX, and YouTube) to bridge them.
-5. **Interactive Mock Interview Panel**: Simulates an actual recruiter screen. Answer 5 targeted job-specific questions, and receive instant numerical grading (out of 10) along with strengths, development feedback, and professional vocabulary recommendations.
-6. **Tailored Cover Letter Assistant**: Generates a stunning cover letter matching the target job perfectly. Use the **AI Refinement Co-Writer** to adjust the tone (e.g., "more casual," "emphasize Scrum credentials") dynamically.
+Dashboard
+
+Dashboard --> PDF
+
+Dashboard --> HTML
+
+Dashboard --> Markdown
+
+PDF --> BrowserPrint
+
+HTML --> Download
+
+Markdown --> Archive
+```
 
 ---
 
-## 📂 Project Structure
+# 💻 Technology Stack
 
-The project has been architected to separate layout presentation, data layer, and server API cleanly:
+## Frontend
+
+- React
+- TypeScript
+- Tailwind CSS v4
+- Framer Motion
+- Vite
+
+---
+
+## Backend
+
+- Node.js
+- Express
+
+---
+
+## AI
+
+- Google Gemini API
+
+---
+
+## Development
+
+- TypeScript
+- ESLint
+- Vite
+- npm
+
+---
+
+# 📂 Project Structure
 
 ```
-├── assets/                  # Public visual design assets and icons
-├── dist/                    # Compiled production build output
+CareerPilot-AI
+│
+├── assets/
+│
+├── dist/
+│
 ├── src/
 │   ├── components/
-│   │   ├── ExecutiveSummaryTab.tsx  # Executive analysis view
-│   │   ├── AtsScoringTab.tsx        # ATS compatibility audit
-│   │   ├── JobMatchTab.tsx          # Keyword mapping and skill gaps
-│   │   ├── LearningRoadmapTab.tsx   # Course recommendations & timelines
-│   │   ├── MockInterviewTab.tsx     # Interactive Q&A and AI scorer
-│   │   ├── CoverLetterTab.tsx       # Editable letter & AI Co-Writer
-│   │   ├── ResumeUploader.tsx       # First-page clean upload workspace
-│   │   └── ReportDashboard.tsx      # Main application workspace and PDF/HTML exporter
-│   ├── App.tsx              # Application entry point & screen state manager
-│   ├── index.css            # Global CSS including Tailwind @import
-│   ├── main.tsx             # React runtime renderer
-│   ├── sampleData.ts        # Built-in mock data for fast demonstrations
-│   └── types.ts             # Strict TypeScript types for agent responses
-├── .env.example             # Documented secret variables
-├── index.html               # Main index HTML
-├── metadata.json            # AI Studio applet configuration metadata
-├── package.json             # Build commands and strict dependencies
-├── server.ts                # Express backend proxy for secure Gemini API calls
-├── tsconfig.json            # TypeScript build rules
-└── vite.config.ts           # Vite Bundler with custom Tailwind CSS V4 configuration
+│   │   ├── ExecutiveSummaryTab.tsx
+│   │   ├── AtsScoringTab.tsx
+│   │   ├── JobMatchTab.tsx
+│   │   ├── LearningRoadmapTab.tsx
+│   │   ├── MockInterviewTab.tsx
+│   │   ├── CoverLetterTab.tsx
+│   │   ├── ResumeUploader.tsx
+│   │   └── ReportDashboard.tsx
+│   │
+│   ├── App.tsx
+│   ├── index.css
+│   ├── main.tsx
+│   ├── sampleData.ts
+│   └── types.ts
+│
+├── server.ts
+├── package.json
+├── vite.config.ts
+├── tsconfig.json
+├── metadata.json
+└── .env.example
 ```
 
 ---
 
-## 🛠️ Step-by-Step Local Run Instructions
+# ⚙️ Installation
 
-If you wish to download this codebase as a ZIP and run it on your own machine (Windows, Mac, or Linux):
+## Clone Repository
 
-### Prerequisites
-- Make sure you have [Node.js (v18+)](https://nodejs.org/) installed.
-- Ensure you have a **Gemini API Key**.
+```bash
+git clone https://github.com/MVM1011/CareerPilot-AI.git
 
-### 1. Extract the Application
-Unzip the files to any local folder, e.g., `C:\Users\YourName\Documents\CareerPilot`.
+cd CareerPilot-AI
+```
 
-### 2. Install Dependencies
-Open your terminal inside the folder and run:
+---
+
+## Install Dependencies
+
 ```bash
 npm install
 ```
 
-### 3. Configure the Environment
-Create a `.env` file in the root directory and add your Gemini API key:
+---
+
+# 🔑 Environment Variables
+
+Create a `.env` file.
+
 ```env
-GEMINI_API_KEY=your_actual_gemini_api_key_here
+GEMINI_API_KEY=YOUR_GEMINI_API_KEY
 ```
 
-### 4. Launch in Development Mode
-Start the full-stack development server:
+---
+
+# ▶️ Running Locally
+
+Development
+
 ```bash
 npm run dev
 ```
-Open your browser to `http://localhost:3000`. You will see the complete application running locally!
 
-### 5. Compile for Production
-To bundle the frontend and compile the backend into a high-performance single-file Node server:
+Application
+
+```
+http://localhost:3000
+```
+
+---
+
+# 🚀 Production Build
+
 ```bash
 npm run build
+```
+
+Run
+
+```bash
 npm run start
 ```
 
 ---
 
-## 🐙 Step-by-Step GitHub Push Guide
+# 🧠 AI Modules
 
-To host this repository under your GitHub account (`https://github.com/MVM1011/CareerPilot-AI`), follow these quick terminal steps.
+## 1️⃣ Executive Summary Agent
 
-### Step 1: Create a Repository on GitHub
-1. Open your browser and go to: [https://github.com/new](https://github.com/new).
-2. Set the repository name to: **`CareerPilot-AI`**.
-3. Set the repository to **Public** (or Private if you prefer).
-4. **Important**: Do NOT check "Add a README", "Add .gitignore", or "Choose a license". We already have all of these beautifully configured in our code!
-5. Click **Create repository**.
+Produces
 
-### Step 2: Initialize Git and Commit Code Locally
-Open your terminal in the root folder of the extracted project and run:
-
-```bash
-# 1. Initialize local git repository
-git init -b main
-
-# 2. Add all source files to staging (automatically ignores node_modules and dist via .gitignore)
-git add .
-
-# 3. Create your first commit
-git commit -m "Initial commit: CareerPilot AI Multi-Agent suite"
-```
-
-### Step 3: Link and Push to your GitHub
-Copy the remote URL from the GitHub repository you just created (under your account `MVM1011`) and run:
-
-```bash
-# 4. Link your local project to your new GitHub repository
-git remote add origin https://github.com/MVM1011/CareerPilot-AI.git
-
-# 5. Push the whole codebase safely to your main branch
-git push -u origin main
-```
-
-*(Note: If you have SSH configured, you can use `git remote add origin git@github.com:MVM1011/CareerPilot-AI.git` instead).*
-
-Once complete, refresh your GitHub page at `https://github.com/MVM1011/CareerPilot-AI` to see your beautiful, complete full-stack workspace!
+- Overall Score
+- Resume Evaluation
+- Hiring Potential
+- Career Strategy
 
 ---
 
-*Generated by CareerPilot AI — Crafted with precision and visual balance for your professional career journey.*
-#   C a r e e r P i l o t - A I  
- 
+## 2️⃣ ATS Agent
+
+Produces
+
+- ATS Score
+- Parsing Issues
+- Formatting Fixes
+
+---
+
+## 3️⃣ Keyword Agent
+
+Produces
+
+- Missing Keywords
+- Matching Skills
+- Recruiter Optimization
+
+---
+
+## 4️⃣ Learning Agent
+
+Produces
+
+- Skill Gap Analysis
+- Learning Timeline
+- Course Recommendations
+
+---
+
+## 5️⃣ Interview Agent
+
+Produces
+
+- Technical Questions
+- HR Questions
+- Evaluation
+- Scoring
+- Feedback
+
+---
+
+## 6️⃣ Cover Letter Agent
+
+Produces
+
+- Personalized Cover Letter
+
+Supports
+
+- AI Refinement
+- Tone Editing
+- Dynamic Regeneration
+
+---
+
+# 📊 Dashboard Overview
+
+The report dashboard contains
+
+✅ Executive Summary
+
+✅ ATS Report
+
+✅ Keyword Match
+
+✅ Learning Roadmap
+
+✅ Interview Practice
+
+✅ Cover Letter
+
+All modules are fully interactive.
+
+---
+
+# 📤 Export Options
+
+CareerPilot AI supports
+
+- Printable PDF
+- Standalone HTML
+- Markdown
+
+No external dependency is required for exported reports.
+
+---
+
+# 🛣️ Future Improvements
+
+- Resume Version History
+- LinkedIn Profile Import
+- GitHub Profile Analysis
+- AI Resume Builder
+- Portfolio Review
+- Coding Interview Simulator
+- HR Chatbot
+- Company Specific Interview Preparation
+- Recruiter Dashboard
+- Job Recommendation Engine
+- Salary Prediction
+- Multi-language Resume Support
+
+---
+
+# 🤝 Contributing
+
+Contributions are welcome.
+
+1. Fork the repository
+
+2. Create a feature branch
+
+```bash
+git checkout -b feature/new-feature
+```
+
+3. Commit
+
+```bash
+git commit -m "Added new feature"
+```
+
+4. Push
+
+```bash
+git push origin feature/new-feature
+```
+
+5. Open a Pull Request
+
+---
+
+# ⭐ Support
+
+If you found this project useful,
+
+please consider giving it a ⭐ on GitHub.
+
+It motivates further development.
+
+---
+
+# 📜 License
+
+This project is licensed under the MIT License.
+
+---
+
+<div align="center">
+
+## 🚀 CareerPilot AI
+
+### Intelligent Resume Analysis Powered by Cooperative Gemini AI Agents
+
+**Analyze. Improve. Prepare. Get Hired.**
+
+Made with ❤️ using React, TypeScript, Express & Gemini AI.
+
+</div>
