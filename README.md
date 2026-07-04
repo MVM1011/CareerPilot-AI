@@ -565,16 +565,8 @@ git push origin feature/new-feature
 # ⭐ Support
 
 If you found this project useful,
-
 please consider giving it a ⭐ on GitHub.
-
 It motivates further development.
-
----
-
-# 📜 License
-
-This project is licensed under the MIT License.
 
 ---
 
